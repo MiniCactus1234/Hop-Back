@@ -76,3 +76,8 @@ shape = SubResource("RectangleShape2D_n7ypv")
 position = Vector2(-104.000015, 71.999985)
 scale = Vector2(1.2039999, -4.4100113)
 texture = SubResource("PlaceholderTexture2D_3nay7")
+
+[node name="CompleteSound" type="AudioStreamPlayer" parent="." unique_id=727763166]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1122710673]
+autoplay = true

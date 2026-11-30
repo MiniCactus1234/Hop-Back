@@ -17,3 +17,5 @@ shape = SubResource("CircleShape2D_3nay7")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=393012641]
 modulate = Color(0.54901963, 0.54901963, 0.54901963, 1)
 texture = SubResource("PlaceholderTexture2D_3nay7")
+
+[node name="AliveSound" type="AudioStreamPlayer2D" parent="." unique_id=514743897]

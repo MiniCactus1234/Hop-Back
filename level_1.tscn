@@ -58,3 +58,8 @@ position = Vector2(100, 270)
 [node name="Goal" parent="." unique_id=38197771 instance=ExtResource("5_rka8t")]
 position = Vector2(1056, 8)
 next_level = "uid://dpqkfdlkimhby"
+
+[node name="CompleteSound" type="AudioStreamPlayer" parent="." unique_id=1866425269]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=347094926]
+autoplay = true

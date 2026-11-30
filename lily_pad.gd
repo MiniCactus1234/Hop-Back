@@ -18,5 +18,7 @@ func bounce() -> float:
 func come_alive() -> void:
 	is_alive = true
 	came_alive.emit()
+	if $AudioStreamPlayer2D.stream:
+		$AudioStreamPlayer2D.play()
 	var fade := create_tween()
 	fade.tween_property(sprite, "modulate", Color(0.4, 0.85, 0.4), 0.4)

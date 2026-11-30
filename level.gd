@@ -28,6 +28,9 @@ func _on_pad_came_alive():
 
 func level_complete():
 	$Goal.open()
+	var sound := get_node_or_null("CompleteSound")
+	if sound and sound.stream:
+		sound.play()
 	print("Level complete!")
 
 	var fade = create_tween()

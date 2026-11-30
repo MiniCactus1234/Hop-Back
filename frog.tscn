@@ -31,3 +31,13 @@ collide_with_areas = true
 [node name="Hat" type="Sprite2D" parent="Sprite2D" unique_id=2005483703]
 position = Vector2(0, -24)
 texture = SubResource("PlaceholderTexture2D_3nay7")
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1816087198]
+
+[node name="BounceSound" type="AudioStreamPlayer" parent="." unique_id=642730241]
+
+[node name="TongueSound" type="AudioStreamPlayer" parent="." unique_id=799878127]
+
+[node name="LandSound" type="AudioStreamPlayer" parent="." unique_id=523729283]
+
+[node name="RespawnSound" type="AudioStreamPlayer" parent="." unique_id=616455894]

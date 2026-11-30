@@ -13,6 +13,8 @@ func come_alive():
 
 	is_alive = true
 	came_alive.emit()
+	if $AliveSound.stream:
+		$AliveSound.play()
 
 	var fade = create_tween()
 	fade.tween_property(sprite, "modulate", Color(1.0, 0.5, 0.7), 0.5)

@@ -126,6 +126,7 @@ func _physics_process(delta: float) -> void:
 	if jump_buffer_timer > 0 and coyote_timer > 0:
 		velocity.y = jump_velocity
 		squash(Vector2(0.8, 1.2))
+		play_sound($JumpSound)
 		coyote_timer = 0
 		jump_buffer_timer = 0
 
@@ -137,6 +138,7 @@ func _physics_process(delta: float) -> void:
 	if on_rope and Input.is_action_just_pressed("jump"):
 		velocity.y = min(velocity.y, 0.0) + jump_velocity * jump_off_boost
 		squash(Vector2(0.8, 1.2))
+		play_sound($JumpSound)
 		tongue_holding = false
 		tongue_stuck = false
 		# skip to the pull-back part so the tongue snaps back
@@ -164,6 +166,7 @@ func _physics_process(delta: float) -> void:
 	# Just landed: squash
 	if is_on_floor() and not was_on_floor:
 		squash(Vector2(1.25, 0.8))
+		play_sound($LandSound)
 	was_on_floor = is_on_floor()
 
 	# Bouncy platforms
@@ -174,9 +177,11 @@ func _physics_process(delta: float) -> void:
 		if collider.is_in_group("bouncy") and collision.get_normal().y < -0.7:
 			velocity.y = collider.bounce()
 			squash(Vector2(0.75, 1.3))
+			play_sound($BounceSound)
 
 
 func use_tongue() -> void:
+	play_sound($TongueSound)
 
 	tongue_stuck = false
 	tongue_holding = false
@@ -209,6 +214,14 @@ func use_tongue() -> void:
 	# Start the soft tongue animation (drawn in _process)
 	tongue_time = 0.0
 	hold_timer = 0.0
+
+
+# Plays a sound if it has one yet, with a slightly random pitch
+func play_sound(player: AudioStreamPlayer) -> void:
+	if player.stream == null:
+		return
+	player.pitch_scale = randf_range(0.9, 1.1)
+	player.play()
 
 
 # Squash or stretch the frog, then spring back to normal
@@ -380,3 +393,6 @@ func respawn() -> void:
 
 	coyote_timer = 0.0
 	jump_buffer_timer = 0.0
+
+	squash(Vector2(0.2, 0.2))
+	play_sound($RespawnSound)
