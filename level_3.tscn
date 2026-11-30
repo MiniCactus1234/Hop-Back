@@ -75,6 +75,7 @@ position = Vector2(980, 230)
 
 [node name="Goal" parent="." unique_id=38197771 instance=ExtResource("5_liaj6")]
 position = Vector2(1360, 345)
+next_level = "res://level_4.tscn"
 
 [node name="StickyBranch" type="StaticBody2D" parent="." unique_id=361490667 groups=["sticky"]]
 position = Vector2(540, 0)

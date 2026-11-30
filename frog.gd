@@ -113,6 +113,14 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= jump_cut_multiplier
 
 	# Holding the tongue on something sticky: reel in, then hang
+	# Jump off while hanging
+	if tongue_holding and tongue_stuck and Input.is_action_just_pressed("jump"):
+		tongue_holding = false
+		tongue_stuck = false
+		velocity.y = jump_velocity
+		# skip to the pull-back part so the tongue snaps back
+		tongue_time = tongue_out_time + tongue_hold_time
+
 	if tongue_holding and tongue_stuck:
 		var to_anchor := tongue_anchor - global_position
 		if to_anchor.length() > hang_distance:
@@ -181,6 +189,10 @@ func find_tongue_target() -> Node2D:
 
 		var point := get_aim_point(node)
 		var offset := point - global_position
+
+		# no point zipping down to a branch (or the one we're standing on)
+		if node.is_in_group("sticky") and offset.y > 0:
+			continue
 
 		# Must be in front of the frog
 		if signf(offset.x) != facing:

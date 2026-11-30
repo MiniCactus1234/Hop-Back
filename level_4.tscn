@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://cmceidsipvuok"]
+
+[ext_resource type="Script" uid="uid://dayk5wbv5vqx7" path="res://level.gd" id="1_1jdk1"]
+[ext_resource type="PackedScene" uid="uid://b36u4ms86kxig" path="res://lily_pad.tscn" id="2_6p2dc"]
+[ext_resource type="PackedScene" uid="uid://b50dfi71fdem7" path="res://frog.tscn" id="3_fmu3g"]
+[ext_resource type="PackedScene" uid="uid://c7ht7x8816qmn" path="res://flower.tscn" id="4_7ds5r"]
+[ext_resource type="PackedScene" uid="uid://be6jdu6p5qo65" path="res://goal.tscn" id="5_liaj6"]
+
+[sub_resource type="RectangleShape2D" id="Shape_ground"]
+size = Vector2(800, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_ledge"]
+size = Vector2(180, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_ledge_small"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_top"]
+size = Vector2(240, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_branch"]
+size = Vector2(100, 14)
+
+[node name="Level4" type="Node2D" unique_id=606909419]
+script = ExtResource("1_1jdk1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=751328766]
+z_index = -10
+offset_left = -1000.0
+offset_top = -1200.0
+offset_right = 2500.0
+offset_bottom = 800.0
+color = Color(0.96, 0.86, 0.62, 1)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=321547363]
+
+[node name="StartGround" type="StaticBody2D" parent="Platforms" unique_id=1648801510]
+position = Vector2(0, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StartGround" unique_id=950528596]
+shape = SubResource("Shape_ground")
+
+[node name="ColorRect" type="ColorRect" parent="Platforms/StartGround" unique_id=1128383521]
+offset_left = -400.0
+offset_top = -20.0
+offset_right = 400.0
+offset_bottom = 20.0
+color = Color(0.55, 0.38, 0.22, 1)
+
+[node name="Ledge1" type="StaticBody2D" parent="Platforms" unique_id=432800429]
+position = Vector2(440, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Ledge1" unique_id=293488809]
+shape = SubResource("Shape_ledge")
+
+[node name="ColorRect" type="ColorRect" parent="Platforms/Ledge1" unique_id=242840088]
+offset_left = -90.0
+offset_top = -10.0
+offset_right = 90.0
+offset_bottom = 10.0
+color = Color(0.62, 0.44, 0.24, 1)
+
+[node name="Ledge2" type="StaticBody2D" parent="Platforms" unique_id=142557065]
+position = Vector2(730, -60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Ledge2" unique_id=962410139]
+shape = SubResource("Shape_ledge_small")
+
+[node name="ColorRect" type="ColorRect" parent="Platforms/Ledge2" unique_id=1279831475]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.62, 0.44, 0.24, 1)
+
+[node name="Ledge3" type="StaticBody2D" parent="Platforms" unique_id=721429685]
+position = Vector2(560, -250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Ledge3" unique_id=1818958335]
+shape = SubResource("Shape_ledge")
+
+[node name="ColorRect" type="ColorRect" parent="Platforms/Ledge3" unique_id=1743174188]
+offset_left = -90.0
+offset_top = -10.0
+offset_right = 90.0
+offset_bottom = 10.0
+color = Color(0.62, 0.44, 0.24, 1)
+
+[node name="Ledge4" type="StaticBody2D" parent="Platforms" unique_id=226373091]
+position = Vector2(240, -430)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Ledge4" unique_id=576587126]
+shape = SubResource("Shape_ledge_small")
+
+[node name="ColorRect" type="ColorRect" parent="Platforms/Ledge4" unique_id=1217420075]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.62, 0.44, 0.24, 1)
+
+[node name="TopPlatform" type="StaticBody2D" parent="Platforms" unique_id=1252511543]
+position = Vector2(380, -630)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/TopPlatform" unique_id=873620057]
+shape = SubResource("Shape_top")
+
+[node name="ColorRect" type="ColorRect" parent="Platforms/TopPlatform" unique_id=694171453]
+offset_left = -120.0
+offset_top = -10.0
+offset_right = 120.0
+offset_bottom = 10.0
+color = Color(0.62, 0.44, 0.24, 1)
+
+[node name="Branches" type="Node2D" parent="." unique_id=1774490825]
+
+[node name="Branch1" type="StaticBody2D" parent="Branches" unique_id=470794245 groups=["sticky"]]
+position = Vector2(560, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Branches/Branch1" unique_id=1875693413]
+shape = SubResource("Shape_branch")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="Branches/Branch1" unique_id=328026887]
+offset_left = -50.0
+offset_top = -7.0
+offset_right = 50.0
+offset_bottom = 7.0
+color = Color(0.4, 0.27, 0.14, 1)
+
+[node name="Branch2" type="StaticBody2D" parent="Branches" unique_id=662038512 groups=["sticky"]]
+position = Vector2(410, -350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Branches/Branch2" unique_id=560421413]
+shape = SubResource("Shape_branch")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="Branches/Branch2" unique_id=155060788]
+offset_left = -50.0
+offset_top = -7.0
+offset_right = 50.0
+offset_bottom = 7.0
+color = Color(0.4, 0.27, 0.14, 1)
+
+[node name="LilyPads" type="Node2D" parent="." unique_id=1880092246]
+
+[node name="Haystack1" parent="LilyPads" unique_id=1475868377 instance=ExtResource("2_6p2dc")]
+modulate = Color(1, 0.9, 0.45, 1)
+position = Vector2(250, 268)
+scale = Vector2(1.5, 2)
+
+[node name="Pumpkin" parent="LilyPads" unique_id=1832272728 instance=ExtResource("2_6p2dc")]
+modulate = Color(1, 0.55, 0.15, 1)
+position = Vector2(770, -78.4)
+scale = Vector2(1, 1.4)
+
+[node name="Haystack2" parent="LilyPads" unique_id=658891521 instance=ExtResource("2_6p2dc")]
+modulate = Color(1, 0.9, 0.45, 1)
+position = Vector2(190, -452)
+scale = Vector2(1.5, 2)
+
+[node name="Frog" parent="." unique_id=1818948642 instance=ExtResource("3_fmu3g")]
+position = Vector2(-300, 250)
+
+[node name="Flowers" type="Node2D" parent="." unique_id=683573871]
+
+[node name="BranchFlower" parent="Flowers" unique_id=515399827 instance=ExtResource("4_7ds5r")]
+position = Vector2(690, 40)
+
+[node name="PumpkinFlower" parent="Flowers" unique_id=453944514 instance=ExtResource("4_7ds5r")]
+position = Vector2(860, -250)
+
+[node name="HayFlower" parent="Flowers" unique_id=765397712 instance=ExtResource("4_7ds5r")]
+position = Vector2(110, -620)
+
+[node name="Goal" parent="." unique_id=721998643 instance=ExtResource("5_liaj6")]
+position = Vector2(470, -652)
