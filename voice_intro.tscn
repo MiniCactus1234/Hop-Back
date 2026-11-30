@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cn4i0ui7j204"]
 
-[ext_resource type="Script" path="res://voice_intro.gd" id="1_voice"]
+[ext_resource type="Script" uid="uid://ckxutmtrkwpoc" path="res://voice_intro.gd" id="1_voice"]
 
-[node name="VoiceIntro" type="Control"]
+[node name="VoiceIntro" type="Control" unique_id=1338344183]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_voice")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=124525355]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.85, 0.85, 0.85, 1)
 
-[node name="Splashes" type="Control" parent="."]
+[node name="Splashes" type="Control" parent="." unique_id=1721741678]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="GreenSplash" type="ColorRect" parent="Splashes"]
+[node name="GreenSplash" type="ColorRect" parent="Splashes" unique_id=1915262498]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 90.0
@@ -40,7 +40,7 @@ pivot_offset = Vector2(40, 40)
 mouse_filter = 2
 color = Color(0.55, 0.85, 0.5, 1)
 
-[node name="PinkSplash" type="ColorRect" parent="Splashes"]
+[node name="PinkSplash" type="ColorRect" parent="Splashes" unique_id=556502224]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 1100.0
@@ -51,7 +51,7 @@ pivot_offset = Vector2(40, 40)
 mouse_filter = 2
 color = Color(0.98, 0.6, 0.75, 1)
 
-[node name="YellowSplash" type="ColorRect" parent="Splashes"]
+[node name="YellowSplash" type="ColorRect" parent="Splashes" unique_id=383665741]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 140.0
@@ -62,7 +62,7 @@ pivot_offset = Vector2(40, 40)
 mouse_filter = 2
 color = Color(1, 0.88, 0.4, 1)
 
-[node name="BlueSplash" type="ColorRect" parent="Splashes"]
+[node name="BlueSplash" type="ColorRect" parent="Splashes" unique_id=674884170]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 1080.0
@@ -73,7 +73,7 @@ pivot_offset = Vector2(40, 40)
 mouse_filter = 2
 color = Color(0.5, 0.72, 0.95, 1)
 
-[node name="OrangeSplash" type="ColorRect" parent="Splashes"]
+[node name="OrangeSplash" type="ColorRect" parent="Splashes" unique_id=1197870815]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 600.0
@@ -84,7 +84,7 @@ pivot_offset = Vector2(40, 40)
 mouse_filter = 2
 color = Color(1, 0.65, 0.35, 1)
 
-[node name="Text" type="Label" parent="."]
+[node name="Text" type="Label" parent="." unique_id=689846523]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -104,7 +104,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="NameEdit" type="LineEdit" parent="."]
+[node name="NameEdit" type="LineEdit" parent="." unique_id=1503045953]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -122,9 +122,9 @@ placeholder_text = "type a name, press Enter"
 alignment = 1
 max_length = 16
 
-[node name="Blip" type="AudioStreamPlayer" parent="."]
+[node name="Blip" type="AudioStreamPlayer" parent="." unique_id=1418283568]
 
-[node name="SleepyFrog" type="ColorRect" parent="."]
+[node name="SleepyFrog" type="ColorRect" parent="." unique_id=1852138265]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -139,7 +139,7 @@ grow_horizontal = 0
 grow_vertical = 0
 color = Color(0.35, 0.7, 0.35, 1)
 
-[node name="Zzz" type="Label" parent="."]
+[node name="Zzz" type="Label" parent="." unique_id=565076484]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

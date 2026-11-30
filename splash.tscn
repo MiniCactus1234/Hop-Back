@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://tp66ll3jkfef"]
 
-[ext_resource type="Script" path="res://splash.gd" id="1_splash"]
+[ext_resource type="Script" uid="uid://cvyvx2i45nty4" path="res://splash.gd" id="1_splash"]
 
-[node name="Splash" type="Control"]
+[node name="Splash" type="Control" unique_id=913798795]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_splash")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2061034445]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.13, 0.22, 0.15, 1)
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=240254840]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

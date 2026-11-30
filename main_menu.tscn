@@ -2,48 +2,132 @@
 
 [ext_resource type="Script" uid="uid://ch47i8d5co7y1" path="res://main_menu.gd" id="1_06t4h"]
 
+[sub_resource type="PlaceholderTexture2D" id="Placeholder_frog"]
+size = Vector2(160, 160)
+
+[sub_resource type="PlaceholderTexture2D" id="Placeholder_hat"]
+size = Vector2(70, 40)
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+bg_color = Color(1, 0.98, 0.92, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3, 0.45, 0.25, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
 [node name="MainMenu" type="Control" unique_id=882566668]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1280.0
-offset_bottom = 720.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_06t4h")
 
 [node name="Background" type="ColorRect" parent="." unique_id=226138542]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.75, 0.88, 0.7, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=266429267]
-layout_mode = 0
-offset_left = 304.0
-offset_top = 368.0
-offset_right = 768.0
-offset_bottom = 720.0
+[node name="Layout" type="HBoxContainer" parent="." unique_id=1203948811]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 60.0
+offset_right = -60.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 60
 
-[node name="Banner" type="TextureRect" parent="VBoxContainer" unique_id=1496253920]
+[node name="PlayerCard" type="VBoxContainer" parent="Layout" unique_id=1594422370]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+alignment = 1
 
-[node name="NameLabel" type="Label" parent="VBoxContainer" unique_id=1731150422]
+[node name="Banner" type="Label" parent="Layout/PlayerCard" unique_id=1496253920]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 44
 text = "Froggy"
 horizontal_alignment = 1
 
-[node name="NameEdit" type="LineEdit" parent="VBoxContainer" unique_id=1093447716]
+[node name="FrogPreview" type="TextureRect" parent="Layout/PlayerCard" unique_id=740021563]
+unique_name_in_owner = true
+self_modulate = Color(0.35, 0.7, 0.35, 1)
+custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
-placeholder_text = "Your frog's name"
-max_length = 16
+size_flags_horizontal = 4
+texture = SubResource("Placeholder_frog")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HatPreview" type="TextureRect" parent="Layout/PlayerCard/FrogPreview" unique_id=1980552310]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 45.0
+offset_top = -30.0
+offset_right = 115.0
+offset_bottom = 10.0
+texture = SubResource("Placeholder_hat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FrogName" type="Label" parent="Layout/PlayerCard" unique_id=1731150422]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Froggy"
+horizontal_alignment = 1
+
+[node name="ButtonPanel" type="PanelContainer" parent="Layout" unique_id=1132760458]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Buttons" type="VBoxContainer" parent="Layout/ButtonPanel" unique_id=266429267]
+layout_mode = 2
+theme_override_constants/separation = 16
 alignment = 1
 
-[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1552749608]
+[node name="PlayButton" type="Button" parent="Layout/ButtonPanel/Buttons" unique_id=1552749608]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "play"
 
-[node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=846201379]
+[node name="ContinueButton" type="Button" parent="Layout/ButtonPanel/Buttons" unique_id=846201379]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "continue"
 
-[node name="HatButton" type="Button" parent="VBoxContainer" unique_id=227771701]
+[node name="HatButton" type="Button" parent="Layout/ButtonPanel/Buttons" unique_id=227771701]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "Hat: none"
+
+[node name="NameEdit" type="LineEdit" parent="Layout/ButtonPanel/Buttons" unique_id=1093447716]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+placeholder_text = "Your frog's name"
+alignment = 1
+max_length = 16
