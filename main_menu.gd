@@ -20,7 +20,7 @@ func _ready() -> void:
 
 
 func _on_play_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://level_1.tscn")
+	get_tree().change_scene_to_file("res://voice_intro.tscn")
 func _on_hat_button_pressed() -> void:
 	GameData.hat = (GameData.hat + 1) % 4
 	update_hat_button()
