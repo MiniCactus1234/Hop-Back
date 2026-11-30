@@ -116,3 +116,4 @@ position = Vector2(1620, 190)
 
 [node name="Goal" parent="." unique_id=635433644 instance=ExtResource("5_j6qfn")]
 position = Vector2(1900, 250)
+next_level = "res://end_screen.tscn"
