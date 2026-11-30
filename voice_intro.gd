@@ -9,11 +9,14 @@ extends Control
 	"The pond has been grey for so long. Let me show you why.",
 ]
 @export var name_line: int = 2          # which line asks for the name
-@export var letter_time: float = 0.03   # seconds per letter
+@export var letter_time: float = 0.06   # seconds per letter
+@export var comma_pause: float = 0.15
+@export var stop_pause: float = 0.35    # after . ? !
 
 var index: int = 0
 var asking_name: bool = false
-var typing: Tween
+var typing_now: bool = false
+var line_id: int = 0   # changes every new line, so an old typing loop knows to stop
 
 
 func _ready() -> void:
@@ -31,9 +34,10 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event.is_pressed() and not event.is_echo() and (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton):
-		if typing and typing.is_running():
+		if typing_now:
 			# still typing: show the whole line at once
-			typing.kill()
+			typing_now = false
+			line_id += 1
 			$Text.visible_characters = -1
 			after_typing()
 		else:
@@ -44,16 +48,34 @@ func show_line() -> void:
 	var line := lines[index].replace("{name}", GameData.player_name)
 	$Text.text = line
 	$Text.visible_characters = 0
-
-	typing = create_tween()
-	typing.tween_method(set_letters, 0, line.length(), line.length() * letter_time)
-	typing.tween_callback(after_typing)
+	type_line(line)
 
 
-func set_letters(count: int) -> void:
-	if count != $Text.visible_characters and count % 2 == 0 and $Blip.stream:
-		$Blip.play()
-	$Text.visible_characters = count
+# Types one letter at a time, with little pauses after punctuation
+func type_line(line: String) -> void:
+	line_id += 1
+	var my_id := line_id
+	typing_now = true
+
+	for i in line.length():
+		$Text.visible_characters = i + 1
+
+		var letter := line[i]
+		if letter != " " and i % 2 == 0 and $Blip.stream:
+			$Blip.play()
+
+		var wait := letter_time
+		if letter == ",":
+			wait = comma_pause
+		elif letter in [".", "?", "!"]:
+			wait = stop_pause
+
+		await get_tree().create_timer(wait).timeout
+		if my_id != line_id:
+			return   # skipped or moved on
+
+	typing_now = false
+	after_typing()
 
 
 func after_typing() -> void:
@@ -86,4 +108,5 @@ func next_line() -> void:
 
 func go_on() -> void:
 	set_process_input(false)
+	line_id += 1   # stop any typing still going
 	get_tree().change_scene_to_file("res://intro.tscn")

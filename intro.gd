@@ -41,7 +41,7 @@ func show_page() -> void:
 
 	# little fade in for each page
 	$Label.modulate.a = 0.0
-	create_tween().tween_property($Label, "modulate:a", 1.0, 0.4)
+	create_tween().tween_property($Label, "modulate:a", 1.0, 0.9)
 
 
 func start_game() -> void:
