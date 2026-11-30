@@ -18,8 +18,13 @@ extends CharacterBody2D
 @export var tongue_back_time: float = 0.12
 @export var tongue_sag: float = 10.0
 @export var tongue_wobble: float = 6.0
-@export var max_hold_time: float = 1.5
-@export var hang_distance: float = 16.0
+@export var max_hold_time: float = 4.0
+@export var hang_distance: float = 30.0   # shortest the rope can get
+@export var rope_max: float = 160.0
+@export var swing_force: float = 500.0
+@export var climb_speed: float = 120.0
+@export var swing_damping: float = 0.995
+@export var jump_off_boost: float = 0.6
 
 const TONGUE_POINTS := 8
 
@@ -39,6 +44,9 @@ var tongue_holding: bool = false
 var tongue_stuck: bool = false           # true if the tongue hit something sticky
 var tongue_anchor: Vector2 = Vector2.ZERO  # global point the tongue is stuck to
 var hold_timer: float = 0.0
+var on_rope: bool = false
+var flinging: bool = false   # just let go of the rope: keep the speed until we land
+var rope_length: float = 0.0
 
 
 
@@ -80,6 +88,14 @@ func _physics_process(delta: float) -> void:
 
 	if direction != 0:
 		facing = int(direction)
+
+	if is_on_floor():
+		flinging = false
+
+	if on_rope or flinging:
+		# on the rope (or flying off it): left/right pumps, no friction
+		velocity.x += direction * swing_force * delta
+	elif direction != 0:
 		velocity.x = move_toward(
 			velocity.x,
 			direction * move_speed,
@@ -112,24 +128,32 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= jump_cut_multiplier
 
-	# Holding the tongue on something sticky: reel in, then hang
-	# Jump off while hanging
-	if tongue_holding and tongue_stuck and Input.is_action_just_pressed("jump"):
+	# Jump off the rope: keep the swing speed, plus a little hop
+	if on_rope and Input.is_action_just_pressed("jump"):
+		velocity.y = min(velocity.y, 0.0) + jump_velocity * jump_off_boost
 		tongue_holding = false
 		tongue_stuck = false
-		velocity.y = jump_velocity
 		# skip to the pull-back part so the tongue snaps back
 		tongue_time = tongue_out_time + tongue_hold_time
 
-	if tongue_holding and tongue_stuck:
-		var to_anchor := tongue_anchor - global_position
-		if to_anchor.length() > hang_distance:
-			velocity = to_anchor.normalized() * zip_speed
-		else:
-			velocity = Vector2.ZERO
+	# Grab the rope when the hold starts, let go when it ends
+	if tongue_holding and tongue_stuck and not on_rope:
+		attach_rope()
+	elif on_rope and not (tongue_holding and tongue_stuck):
+		on_rope = false   # velocity stays, so the frog flies off with the swing
+		flinging = true
+
+	if on_rope:
+		# W/S climbs up and down the rope
+		var climb := Input.get_axis("move_up", "move_down")
+		rope_length = clamp(rope_length + climb * climb_speed * delta, hang_distance, rope_max)
+		velocity *= swing_damping
 
 	# Move the player
 	move_and_slide()
+
+	if on_rope:
+		keep_on_rope()
 
 	# Bouncy platforms
 	for i in get_slide_collision_count():
@@ -173,6 +197,32 @@ func use_tongue() -> void:
 	# Start the soft tongue animation (drawn in _process)
 	tongue_time = 0.0
 	hold_timer = 0.0
+
+
+func attach_rope() -> void:
+	on_rope = true
+	flinging = false
+	rope_length = clamp(global_position.distance_to(tongue_anchor), hang_distance, rope_max)
+
+	# kill the zip speed toward the branch, so we start hanging instead of flying through
+	var dir := (global_position - tongue_anchor).normalized()
+	var inward := velocity.dot(dir)
+	if inward < 0:
+		velocity -= dir * inward
+
+
+# Rope can't stretch: pull back onto the circle and drop the outward speed
+func keep_on_rope() -> void:
+	var offset := global_position - tongue_anchor
+	if offset.length() <= rope_length:
+		return
+
+	var dir := offset.normalized()
+	global_position = tongue_anchor + dir * rope_length
+
+	var outward := velocity.dot(dir)
+	if outward > 0:
+		velocity -= dir * outward
 
 
 # Returns the closest lickable thing in front of the frog, or null
@@ -298,6 +348,8 @@ func respawn() -> void:
 	tongue_time = -1.0
 	tongue_holding = false
 	tongue_stuck = false
+	on_rope = false
+	flinging = false
 	tongue.clear_points()
 
 	coyote_timer = 0.0
