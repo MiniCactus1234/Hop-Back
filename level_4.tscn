@@ -175,3 +175,4 @@ position = Vector2(110, -620)
 
 [node name="Goal" parent="." unique_id=721998643 instance=ExtResource("5_liaj6")]
 position = Vector2(470, -652)
+next_level = "res://level_5.tscn"

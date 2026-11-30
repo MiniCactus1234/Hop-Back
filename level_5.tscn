@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://da5sby42ldeix"]
+
+[ext_resource type="Script" uid="uid://dayk5wbv5vqx7" path="res://level.gd" id="1_8ons7"]
+[ext_resource type="PackedScene" uid="uid://b36u4ms86kxig" path="res://lily_pad.tscn" id="2_tac4s"]
+[ext_resource type="PackedScene" uid="uid://b50dfi71fdem7" path="res://frog.tscn" id="3_qhsfq"]
+[ext_resource type="PackedScene" uid="uid://c7ht7x8816qmn" path="res://flower.tscn" id="4_kcwpe"]
+[ext_resource type="PackedScene" uid="uid://be6jdu6p5qo65" path="res://goal.tscn" id="5_j6qfn"]
+
+[sub_resource type="RectangleShape2D" id="Shape_field"]
+size = Vector2(2600, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_stage"]
+size = Vector2(240, 20)
+
+[node name="Level5" type="Node2D" unique_id=1437671202]
+script = ExtResource("1_8ons7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=648563996]
+z_index = -10
+offset_left = -1000.0
+offset_top = -800.0
+offset_right = 3000.0
+offset_bottom = 800.0
+color = Color(0.98, 0.58, 0.38, 1)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=1692975436]
+
+[node name="Field" type="StaticBody2D" parent="Platforms" unique_id=869949150]
+position = Vector2(900, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Field" unique_id=1807665179]
+shape = SubResource("Shape_field")
+
+[node name="ColorRect" type="ColorRect" parent="Platforms/Field" unique_id=1582723311]
+offset_left = -1300.0
+offset_top = -20.0
+offset_right = 1300.0
+offset_bottom = 20.0
+color = Color(0.6, 0.4, 0.22, 1)
+
+[node name="Stage" type="StaticBody2D" parent="Platforms" unique_id=1907131032]
+position = Vector2(1850, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Stage" unique_id=1688920084]
+shape = SubResource("Shape_stage")
+
+[node name="ColorRect" type="ColorRect" parent="Platforms/Stage" unique_id=1500227407]
+offset_left = -120.0
+offset_top = -10.0
+offset_right = 120.0
+offset_bottom = 10.0
+color = Color(0.75, 0.3, 0.25, 1)
+
+[node name="LilyPads" type="Node2D" parent="." unique_id=1238251922]
+
+[node name="Pad1" parent="LilyPads" unique_id=162288247 instance=ExtResource("2_tac4s")]
+position = Vector2(50, 274)
+
+[node name="Pumpkin1" parent="LilyPads" unique_id=1904633855 instance=ExtResource("2_tac4s")]
+modulate = Color(1, 0.55, 0.15, 1)
+position = Vector2(300, 271.6)
+scale = Vector2(1, 1.4)
+
+[node name="Pad2" parent="LilyPads" unique_id=1099917037 instance=ExtResource("2_tac4s")]
+position = Vector2(660, 274)
+
+[node name="Pumpkin2" parent="LilyPads" unique_id=1766358331 instance=ExtResource("2_tac4s")]
+modulate = Color(1, 0.55, 0.15, 1)
+position = Vector2(1020, 271.6)
+scale = Vector2(1, 1.4)
+
+[node name="Pumpkin3" parent="LilyPads" unique_id=634836507 instance=ExtResource("2_tac4s")]
+modulate = Color(1, 0.55, 0.15, 1)
+position = Vector2(1380, 271.6)
+scale = Vector2(1, 1.4)
+
+[node name="Frog" parent="." unique_id=1493662250 instance=ExtResource("3_qhsfq")]
+position = Vector2(-300, 250)
+
+[node name="Flowers" type="Node2D" parent="." unique_id=211354012]
+
+[node name="Flower1" parent="Flowers" unique_id=436835654 instance=ExtResource("4_kcwpe")]
+position = Vector2(-100, 268)
+
+[node name="Lantern1" parent="Flowers" unique_id=343107963 instance=ExtResource("4_kcwpe")]
+modulate = Color(1, 0.85, 0.4, 1)
+position = Vector2(180, 190)
+
+[node name="Flower2" parent="Flowers" unique_id=898420159 instance=ExtResource("4_kcwpe")]
+position = Vector2(420, 268)
+
+[node name="Lantern2" parent="Flowers" unique_id=1107318097 instance=ExtResource("4_kcwpe")]
+modulate = Color(1, 0.85, 0.4, 1)
+position = Vector2(540, 190)
+
+[node name="Flower3" parent="Flowers" unique_id=1964972416 instance=ExtResource("4_kcwpe")]
+position = Vector2(780, 268)
+
+[node name="Lantern3" parent="Flowers" unique_id=629511124 instance=ExtResource("4_kcwpe")]
+modulate = Color(1, 0.85, 0.4, 1)
+position = Vector2(900, 190)
+
+[node name="Flower4" parent="Flowers" unique_id=917671399 instance=ExtResource("4_kcwpe")]
+position = Vector2(1140, 268)
+
+[node name="Lantern4" parent="Flowers" unique_id=1267717556 instance=ExtResource("4_kcwpe")]
+modulate = Color(1, 0.85, 0.4, 1)
+position = Vector2(1260, 190)
+
+[node name="Flower5" parent="Flowers" unique_id=318988355 instance=ExtResource("4_kcwpe")]
+position = Vector2(1500, 268)
+
+[node name="Lantern5" parent="Flowers" unique_id=1332529314 instance=ExtResource("4_kcwpe")]
+modulate = Color(1, 0.85, 0.4, 1)
+position = Vector2(1620, 190)
+
+[node name="Goal" parent="." unique_id=635433644 instance=ExtResource("5_j6qfn")]
+position = Vector2(1900, 250)
