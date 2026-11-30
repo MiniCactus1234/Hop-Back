@@ -14,6 +14,12 @@ func _ready() -> void:
 		pads_total += 1
 		pad.came_alive.connect(_on_pad_came_alive)
 
+	# Flowers count too (only levels that have a Flowers folder)
+	if has_node("Flowers"):
+		for flower in $Flowers.get_children():
+			pads_total += 1
+			flower.came_alive.connect(_on_pad_came_alive)
+
 func _on_pad_came_alive():
 	pads_alive += 1
 
