@@ -3,10 +3,12 @@ extends Area2D
 var is_open: bool = false
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	$OpenSprite.modulate.a = 0.0
 func open() -> void:
 	is_open = true
-	var tween = create_tween()
-	tween.tween_property($Sprite2D, "modulate", Color("47ff00ff"), 0.3)
+	var tween = create_tween().set_parallel()
+	tween.tween_property($OpenSprite, "modulate:a", 1.0, 0.3)
+	tween.tween_property($ClosedSprite, "modulate:a", 0.0, 0.3)
 func _on_body_entered(body):
 	if body.name == "Frog" and is_open:
 		save_progress()

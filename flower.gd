@@ -4,7 +4,12 @@ signal came_alive
 
 var is_alive = false
 
-@onready var sprite = $Sprite2D
+@onready var grey_sprite: Sprite2D = $GreySprite
+@onready var colour_sprite: Sprite2D = $ColourSprite
+
+
+func _ready() -> void:
+	colour_sprite.modulate.a = 0.0
 
 
 func come_alive():
@@ -16,5 +21,6 @@ func come_alive():
 	if $AliveSound.stream:
 		$AliveSound.play()
 
-	var fade = create_tween()
-	fade.tween_property(sprite, "modulate", Color(1.0, 0.5, 0.7), 0.5)
+	var fade = create_tween().set_parallel()
+	fade.tween_property(colour_sprite, "modulate:a", 1.0, 0.5)
+	fade.tween_property(grey_sprite, "modulate:a", 0.0, 0.5)

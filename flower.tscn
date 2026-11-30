@@ -14,8 +14,13 @@ script = ExtResource("1_p547k")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=242399288]
 shape = SubResource("CircleShape2D_3nay7")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=393012641]
-modulate = Color(0.54901963, 0.54901963, 0.54901963, 1)
+[node name="GreySprite" type="Sprite2D" parent="." unique_id=1568474112]
+self_modulate = Color(0.55, 0.55, 0.55, 1)
+texture = SubResource("PlaceholderTexture2D_3nay7")
+
+[node name="ColourSprite" type="Sprite2D" parent="." unique_id=1557126224]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 0.5, 0.7, 1)
 texture = SubResource("PlaceholderTexture2D_3nay7")
 
 [node name="AliveSound" type="AudioStreamPlayer2D" parent="." unique_id=514743897]

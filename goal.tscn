@@ -13,6 +13,11 @@ script = ExtResource("1_6k3qi")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1090072447]
 shape = SubResource("RectangleShape2D_0qle8")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1199112316]
-modulate = Color(0.54901963, 0.54901963, 0.54901963, 1)
+[node name="ClosedSprite" type="Sprite2D" parent="." unique_id=446517256]
+self_modulate = Color(0.54901963, 0.54901963, 0.54901963, 1)
+texture = SubResource("PlaceholderTexture2D_3nay7")
+
+[node name="OpenSprite" type="Sprite2D" parent="." unique_id=963825639]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0.28, 1, 0, 1)
 texture = SubResource("PlaceholderTexture2D_3nay7")

@@ -48,6 +48,12 @@ layout_mode = 2
 text = "Made by MiniCactus, Hoppy Studios"
 horizontal_alignment = 1
 
+[node name="ContinuedLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "To be continued..."
+horizontal_alignment = 1
+
 [node name="MenuButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
