@@ -24,9 +24,25 @@ offset_bottom = 720.0
 [node name="Banner" type="TextureRect" parent="VBoxContainer" unique_id=1496253920]
 layout_mode = 2
 
+[node name="NameLabel" type="Label" parent="VBoxContainer" unique_id=1731150422]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Froggy"
+horizontal_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="VBoxContainer" unique_id=1093447716]
+layout_mode = 2
+placeholder_text = "Your frog's name"
+max_length = 16
+alignment = 1
+
 [node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1552749608]
 layout_mode = 2
 text = "play"
+
+[node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=846201379]
+layout_mode = 2
+text = "continue"
 
 [node name="HatButton" type="Button" parent="VBoxContainer" unique_id=227771701]
 layout_mode = 2
