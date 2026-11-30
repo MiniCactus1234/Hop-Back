@@ -17,7 +17,9 @@ script = ExtResource("1_whe2r")
 shape = SubResource("RectangleShape2D_6ekd3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1848104848]
+position = Vector2(0, 10)
 texture = SubResource("PlaceholderTexture2D_slgur")
+offset = Vector2(0, -10)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2051959770]
 
@@ -26,6 +28,6 @@ collide_with_areas = true
 
 [node name="Tongue" type="Line2D" parent="." unique_id=351936787]
 
-[node name="Hat" type="Sprite2D" parent="." unique_id=2005483703]
-position = Vector2(0, -14)
+[node name="Hat" type="Sprite2D" parent="Sprite2D" unique_id=2005483703]
+position = Vector2(0, -24)
 texture = SubResource("PlaceholderTexture2D_3nay7")

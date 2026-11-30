@@ -45,6 +45,9 @@ var tongue_stuck: bool = false           # true if the tongue hit something stic
 var tongue_anchor: Vector2 = Vector2.ZERO  # global point the tongue is stuck to
 var hold_timer: float = 0.0
 var on_rope: bool = false
+var was_on_floor: bool = true
+var squash_tween: Tween
+var base_scale: Vector2 = Vector2.ONE
 var flinging: bool = false   # just let go of the rope: keep the speed until we land
 var rope_length: float = 0.0
 
@@ -52,17 +55,18 @@ var rope_length: float = 0.0
 
 func _ready() -> void:
 	spawn_position = global_position
+	base_scale = $Sprite2D.scale
 	setup_tongue_look()
 
 	if GameData.hat == 0:
-		$Hat.visible = false
+		$Sprite2D/Hat.visible = false
 
 	elif GameData.hat <= hats.size():
-		$Hat.visible = true
-		$Hat.texture = hats[GameData.hat - 1]
+		$Sprite2D/Hat.visible = true
+		$Sprite2D/Hat.texture = hats[GameData.hat - 1]
 
 	else:
-		$Hat.visible = false
+		$Sprite2D/Hat.visible = false
 
 
 
@@ -121,6 +125,7 @@ func _physics_process(delta: float) -> void:
 	# Jump
 	if jump_buffer_timer > 0 and coyote_timer > 0:
 		velocity.y = jump_velocity
+		squash(Vector2(0.8, 1.2))
 		coyote_timer = 0
 		jump_buffer_timer = 0
 
@@ -131,6 +136,7 @@ func _physics_process(delta: float) -> void:
 	# Jump off the rope: keep the swing speed, plus a little hop
 	if on_rope and Input.is_action_just_pressed("jump"):
 		velocity.y = min(velocity.y, 0.0) + jump_velocity * jump_off_boost
+		squash(Vector2(0.8, 1.2))
 		tongue_holding = false
 		tongue_stuck = false
 		# skip to the pull-back part so the tongue snaps back
@@ -155,6 +161,11 @@ func _physics_process(delta: float) -> void:
 	if on_rope:
 		keep_on_rope()
 
+	# Just landed: squash
+	if is_on_floor() and not was_on_floor:
+		squash(Vector2(1.25, 0.8))
+	was_on_floor = is_on_floor()
+
 	# Bouncy platforms
 	for i in get_slide_collision_count():
 		var collision := get_slide_collision(i)
@@ -162,6 +173,7 @@ func _physics_process(delta: float) -> void:
 
 		if collider.is_in_group("bouncy") and collision.get_normal().y < -0.7:
 			velocity.y = collider.bounce()
+			squash(Vector2(0.75, 1.3))
 
 
 func use_tongue() -> void:
@@ -197,6 +209,20 @@ func use_tongue() -> void:
 	# Start the soft tongue animation (drawn in _process)
 	tongue_time = 0.0
 	hold_timer = 0.0
+
+
+# Squash or stretch the frog, then spring back to normal
+func squash(amount: Vector2) -> void:
+	if squash_tween:
+		squash_tween.kill()
+	set_squash(amount)
+	squash_tween = create_tween()
+	squash_tween.tween_method(set_squash, amount, Vector2.ONE, 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+# Sprite2D sits at the feet, so it squashes from the bottom (the hat is its child)
+func set_squash(s: Vector2) -> void:
+	$Sprite2D.scale = base_scale * s
 
 
 func attach_rope() -> void:

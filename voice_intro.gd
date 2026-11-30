@@ -17,12 +17,25 @@ var index: int = 0
 var asking_name: bool = false
 var typing_now: bool = false
 var line_id: int = 0   # changes every new line, so an old typing loop knows to stop
+var leaving: bool = false
 
 
 func _ready() -> void:
 	$NameEdit.visible = false
 	$NameEdit.text_submitted.connect(_on_name_submitted)
+	start_snoring()
 	show_line()
+
+
+# z z z floats up and fades, over and over
+func start_snoring() -> void:
+	var start_y: float = $Zzz.position.y
+	var snore := create_tween().set_loops()
+	snore.tween_property($Zzz, "position:y", start_y - 20, 1.2)
+	snore.parallel().tween_property($Zzz, "modulate:a", 0.0, 1.2)
+	snore.tween_callback(func():
+		$Zzz.position.y = start_y
+		$Zzz.modulate.a = 1.0)
 
 
 func _input(event: InputEvent) -> void:
@@ -92,13 +105,24 @@ func _on_name_submitted(new_name: String) -> void:
 		return   # need a name!
 	GameData.player_name = new_name.strip_edges()
 	GameData.save_game()
+
+	# the name colours in, then disappears
+	$NameEdit.editable = false
+	$NameEdit.modulate = Color(0.6, 0.6, 0.6)
+	var colour_in := create_tween()
+	colour_in.tween_property($NameEdit, "modulate", Color(0.4, 1.0, 0.5), 0.6)
+	await colour_in.finished
+
 	$NameEdit.visible = false
+	$NameEdit.modulate = Color.WHITE
+	$NameEdit.editable = true
 	$NameEdit.release_focus()
 	asking_name = false
 	next_line()
 
 
 func next_line() -> void:
+	show_splash(index)
 	index += 1
 	if index >= lines.size():
 		go_on()
@@ -106,7 +130,30 @@ func next_line() -> void:
 		show_line()
 
 
+# Each finished line brings a bit of colour back
+func show_splash(i: int) -> void:
+	if i >= $Splashes.get_child_count():
+		return
+	var splash: Control = $Splashes.get_child(i)
+	splash.scale = Vector2(0.6, 0.6)
+	var pop := create_tween().set_parallel()
+	pop.tween_property(splash, "modulate:a", 1.0, 0.5)
+	pop.tween_property(splash, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 func go_on() -> void:
+	if leaving:
+		return
+	leaving = true
 	set_process_input(false)
 	line_id += 1   # stop any typing still going
+
+	# the frog wakes up with a little hop
+	$Zzz.visible = false
+	var frog_y: float = $SleepyFrog.position.y
+	var hop := create_tween()
+	hop.tween_property($SleepyFrog, "position:y", frog_y - 25, 0.15).set_ease(Tween.EASE_OUT)
+	hop.tween_property($SleepyFrog, "position:y", frog_y, 0.15).set_ease(Tween.EASE_IN)
+	await hop.finished
+
 	get_tree().change_scene_to_file("res://intro.tscn")
