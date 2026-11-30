@@ -63,7 +63,7 @@ position = Vector2(100, 270)
 
 [node name="Goal" parent="." unique_id=38197771 instance=ExtResource("5_n7ypv")]
 position = Vector2(1016, 24)
-next_level = "uid://bxyiqefbcvr68"
+next_level = "uid://dyx4em360d0rb"
 
 [node name="StickyBranch" type="StaticBody2D" parent="." unique_id=361490667 groups=["sticky"]]
 position = Vector2(0, 120)

@@ -12,17 +12,6 @@ size = Vector2(14, 8)
 
 [node name="Frog" type="CharacterBody2D" unique_id=1136025286]
 script = ExtResource("1_whe2r")
-move_speed = null
-acceleration = null
-friction = null
-jump_velocity = null
-gravity = null
-coyote_time = null
-jump_buffer_time = null
-jump_cut_multiplier = null
-fall_limit = null
-zip_speed = null
-hats = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1800180971]
 shape = SubResource("RectangleShape2D_6ekd3")
